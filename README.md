@@ -62,12 +62,13 @@ Frontend runs at `http://localhost:5173` and proxies `/api` requests to `http://
 
 ### Vercel deployment
 
-The root `app.py` entry point serves the FastAPI API and the built React single-page app from one Vercel project. Vercel runs `cd frontend && npm ci && npm run build` during the build. For deployment:
+`vercel.json` defines two Vercel Services: `backend` (FastAPI) and `frontend` (Vite). In Vercel, set the project framework to **Services** and the repository root directory to `.`. The `/api/(.*)` rewrite exposes the backend at `/api/*`; the final catch-all sends other paths to the frontend. The browser calls the same-origin `/api` URL, so this architecture does not need an internal service binding. The root `app.py` remains available as a single-service FastAPI entrypoint.
 
-1. Import the repository with the project root set to the repository root.
-2. Provision a persistent PostgreSQL database (for example through a Vercel Marketplace storage integration) and set `DATABASE_URL` to its SQLAlchemy URL. `postgres://` and `postgresql://` values are normalized to the installed psycopg driver.
-3. Set `APP_ENV=production` and a unique `AUTH_SECRET_KEY` of at least 32 characters. Set `GEMINI_API_KEY` only if live Gemini summaries are desired; fallback summaries work without it.
-4. Deploy. Production startup intentionally rejects SQLite because Vercel function storage is not durable.
+Before production deploy:
+
+1. Provision a persistent PostgreSQL database (for example through a Vercel Marketplace storage integration) and set `DATABASE_URL` to its SQLAlchemy URL. `postgres://` and `postgresql://` values are normalized to the installed psycopg driver.
+2. Set `APP_ENV=production` and a unique `AUTH_SECRET_KEY` of at least 32 characters. Set `GEMINI_API_KEY` only if live Gemini summaries are desired; fallback summaries work without it.
+3. Deploy. Production startup intentionally rejects SQLite because Vercel function storage is not durable.
 
 No Render service is required for the API. Persistent database hosting is still required. Vercel provides build and runtime logs for deployments.
 

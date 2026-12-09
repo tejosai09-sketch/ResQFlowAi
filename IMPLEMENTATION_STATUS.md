@@ -15,6 +15,7 @@
 - Validated specialist and coordinator agent outputs with shared Pydantic response models; the allocation agent now builds a stock-backed, capacity-checked recommendation from live database state.
 - Removed a duplicate weather API call per coordinator cycle and applied configurable timeouts to Gemini, Open-Meteo, and OSRM clients.
 - Added a production configuration guard that rejects the development signing key or a short `AUTH_SECRET_KEY`.
+- Prepared Vercel Services routing with separate FastAPI and Vite services. The Vercel project must use the Services framework and repo-root directory; no backend-to-frontend service binding is used because the browser calls `/api/*` through the public rewrite.
 - Added root architecture and judging evidence documentation.
 - Confirmed local `.env` is ignored by `.gitignore`; its contents were not printed or included in documentation.
 
@@ -38,7 +39,7 @@
 - A generated final emergency report and automated frontend/accessibility tests are still outstanding.
 - Gemini, weather, and OSRM live calls were not used for deterministic verification.
 - The SQLite demo database and seed credentials are demonstration data; production deployments must configure a strong `AUTH_SECRET_KEY` and replace demo credentials.
-- No Git metadata is present in the provided workspace, so tracked-file state and commit history could not be checked.
+- Vercel Services configuration is edited locally but has not been committed or deployed; the backend is public only under `/api/*`, and a persistent PostgreSQL database plus production environment variables are required.
 
 ## Submission size
 

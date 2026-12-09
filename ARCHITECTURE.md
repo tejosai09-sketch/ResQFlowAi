@@ -6,6 +6,7 @@
 - `backend/` contains FastAPI routes, Pydantic schemas, SQLAlchemy models and repositories, domain services, six agent modules, and external service adapters.
 - SQLite persists local demo records. Production deployments require a persistent PostgreSQL URL. Alembic migrations live in `backend/alembic/`; startup creates missing tables and inserts the Hyderabad demonstration dataset.
 - Open-Meteo, OSRM, and Gemini are optional external integrations. Their adapters provide fallback behavior so the demonstration remains usable offline.
+- Vercel Services mode routes browser requests under `/api/*` to the FastAPI service and sends the remaining paths to the Vite frontend. Browser API calls are same-origin, so no private service binding is needed.
 
 ## Data relationships
 
